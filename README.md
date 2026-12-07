@@ -4,14 +4,14 @@ A Claude Code mod that shows how many tokens of context the session is using, ri
 
 | Marker | Context tokens |
 | --- | --- |
-| 🟢 / green ▰ | under 75k |
-| 🟡 / yellow ▰ | 75k – 140k |
-| 🔴 / red ▰ | over 140k |
-| ⚪ / gray ▰ | no reading yet (new or just-compacted session) |
+| 🟩 / green ▰ | under 75k |
+| 🟨 / yellow ▰ | 75k – 140k |
+| 🟥 / red ▰ | over 140k |
+| ⬜ / gray ▰ | no reading yet (new or just-compacted session) |
 
 The zones are absolute token counts, not a share of the model's window.
 
-- **Desktop app:** shown on the status line under the prompt, e.g. `ctx 143k 🔴`.
+- **Desktop app:** shown on the status line under the prompt, e.g. `ctx 143k 🟥`.
 - **Terminal:** appended to the hint line under the prompt, e.g. `? for shortcuts · ctx 143k ▰`, with the ▰ colored.
 
 ## Install

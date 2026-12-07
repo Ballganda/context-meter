@@ -12,13 +12,13 @@ const fmt = (n: number) =>
 const zoneColor = (tokens: number | undefined) =>
   tokens === undefined ? 'inactive' : tokens < 75_000 ? 'success' : tokens <= 140_000 ? 'warning' : 'error'
 
-// Plain-text stand-in for the colored ▰, for surfaces that draw no PromptHint (desktop).
+// Plain-text stand-in for the colored ▰: the status line takes no color.
 const zoneEmoji = (tokens: number | undefined) =>
-  tokens === undefined ? '⚪' : tokens < 75_000 ? '🟢' : tokens <= 140_000 ? '🟡' : '🔴'
+  tokens === undefined ? '⬜' : tokens < 75_000 ? '🟩' : tokens <= 140_000 ? '🟨' : '🟥'
 
 type Ui = { session: { surfaces: () => Promise<readonly string[]> }; ui: { status: (t: string | undefined) => void } }
 
-// The status line is drawn on every surface, so only use it where the hint line isn't (no terminal).
+// One meter per surface: the colored hint line on the terminal, the status line elsewhere.
 const pinStatus = async ($: Ui, m: Meter | null) => {
   const surfaces = await $.session.surfaces()
   if (surfaces.includes('terminal')) return $.ui.status(undefined)
@@ -46,6 +46,7 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'PromptHint' }, async ($, e, next) => {
+    if (e.surface !== 'terminal') return next(e)
     const m = await read($, meter)
     const tokens = m?.tokens
     const { Box, Text } = $.ui.resolve(e)
